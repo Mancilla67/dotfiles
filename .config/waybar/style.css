@@ -1,0 +1,66 @@
+@import "colors.css";
+
+* {
+    border: none;
+    border-radius: 0;
+    font-family: Roboto, Helvetica, Arial, sans-serif;
+    font-size: 1rem;
+    min-height: 0;
+    margin-top: 1px;
+}
+
+window#waybar {
+    background: transparent;
+    color: @on_primary;
+}
+
+tooltip {
+  background: rgba(43, 48, 59, 0.5);
+  border: 1px solid rgba(100, 114, 125, 0.5);
+}
+
+tooltip label {
+  color: white;
+}
+
+#workspaces button {
+    padding: 0 5px;
+    min-width: 15px;
+    margin: 0 4px;
+    border-radius: 7px;
+    border: 0px;
+    box-shadow: none;
+    text-shadow: none;
+    
+    background: @primary;
+    
+    transition: all 0.2s ease-in-out;
+}
+
+#workspaces button.active {
+    min-width: 20px;
+    border-radius: 7px;
+    padding: 0 5px;
+    margin: 0 4px;
+
+    transition: all 0.2s ease-in-out;
+
+    color: @primary;
+    background: @on_primary;
+    
+}
+
+
+
+
+#clock,
+#network, 
+#pulseaudio,
+#window {
+    border-radius: 7px;
+    margin-left: 10px;
+    margin-right: 10px;
+    padding: 2px 5px;
+    background-color: @error;
+}
+
