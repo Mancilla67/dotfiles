@@ -14,11 +14,18 @@ arguments = ["img", "--transition-type", "center"]
 # pre_hook = ""
 
 [templates.hyprland]
-input_path = '~/.config/matugen/templates/hyprland-colors.conf'
-output_path = '~/.config/hypr/colors.conf'
+input_path = '~/dotfiles/.config/matugen/templates/hyprland-colors.conf'
+output_path = '~/dotfiles/.config/hypr/colors.conf'
 
 [templates.waybar]
-input_path = '~/.config/matugen/templates/colors.css'
-output_path = '~/.config/waybar/colors.css'
+input_path = '~/dotfiles/.config/matugen/templates/colors.css'
+output_path = '~/dotfiles/.config/waybar/colors.css'
+
+[templates.eww]
+input_path = '~/dotfiles/.config/matugen/templates/colors.scss'
+output_path = '~/dotfiles/.config/eww/colors.scss'
+
+
+
 post_hook = 'pkill waybar; waybar &'
 

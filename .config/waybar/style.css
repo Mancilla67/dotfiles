@@ -61,6 +61,13 @@ tooltip label {
     margin-left: 10px;
     margin-right: 10px;
     padding: 2px 5px;
-    background-color: @error;
+    background-color: @primary;
+}
+
+#custom-menu_windows {
+    padding: 0px 10px;
+    border-radius: 10px;
+    background: transparent;
+    color: @primary;
 }
 

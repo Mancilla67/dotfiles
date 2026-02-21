@@ -1,0 +1,39 @@
+
+(deflisten cancion :initial "Sin música" "playerctl -F metadata --format '{{title}}'")
+(deflisten estado :initial "Stopped" "playerctl -F status")
+
+
+(defwidget mi_menu []
+    (box :orientation "vertical" :spacing 15 :class "caja-principal"
+                (box :orientation "vertical" :spacing 5 :class "caja-musica"
+            (label :text "${cancion}" :limit-width 25 :class "texto-cancion")
+            (box :orientation "horizontal" :spacing 15 :halign "center"
+                (button :onclick "playerctl previus" :class "btn-musica" "󰒮")
+                (button :onclick "playerctl play-pause" :class "btn-musica" {estado == "Playing" ? "󰏤" : "󰐊"})
+               (button :onclick "playerctl next" :class "btn-musica" "󰒭")
+
+            )
+        )
+        (box :orientation "horizontal" :spacing 10 :halign "center"
+            (button :class "btn-power" :onclick "printf 'No\\nSí' | wofi --dmenu -p 'Seguro?' --width 250 --height 150 | grep -q 'Sí' && systemctl poweroff" "")
+            (button :class "btn-reboot" :onclick "systemctl reboot" "")
+            (button :class "btn-exit" :onclick "hyprctl dispatch exit" "")
+        )
+    )
+)
+
+
+(defwindow ventana_menu
+    :monitor 0
+    :geometry (geometry
+        :x "0%"
+        :y "20px"
+        :width "300px"
+        :height "200px"
+        :anchor "top left"
+    )
+    :stacking "fg"
+    :exclusive false
+    (mi_menu)
+
+)

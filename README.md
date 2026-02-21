@@ -16,10 +16,19 @@ usando:
 
 -Grim + slurp [Sacar pantallazo] --> las guarda en ~/Imagenes por si no existe la carpeta se tiene q crear
 
+-eww para tener widgets
+
 *** Agregar si se me olvida :p ***
+
+----------------------------
 
 Binds tuneadas:
 
 -Super + R: reinicia waybar
 
 -Super + F: fullscreen
+
+----------------------------
+
+Para cambiar el fondo estoy ocupando:
+matugen image "direccion de la foto"

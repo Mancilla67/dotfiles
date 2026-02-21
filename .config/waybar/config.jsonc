@@ -1,6 +1,6 @@
 {
     "layer": "top",
-    "modules-left": ["hyprland/workspaces","hyprland/window"],
+    "modules-left": ["custom/menu_windows","hyprland/workspaces","hyprland/window"],
     "modules-center": ["clock"],
     "modules-right": ["network","pulseaudio"],
     
@@ -35,6 +35,12 @@
 	    },
 	    "scroll-step": 1,
 	    "on-click": "pavucontrol"
+    },
+
+    "custom/menu_windows": {
+        "format": "󰣇",   
+        "on-click": "eww open ventana_menu --toggle",
+        "tooltip": false
     }
 
 	
