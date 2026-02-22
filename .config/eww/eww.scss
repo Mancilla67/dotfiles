@@ -34,7 +34,7 @@ window {
 
 .caja-musica{
     border: 2px solid $primary;
-    background-color: $background;
+    background-color: transparent;
     border-radius: 12px;
     padding: 15px;
     margin-top: 10px;
@@ -57,4 +57,11 @@ window {
 .btn-musica:hover {
     background-color: $surface;
     color: $primary;
+}
+
+.espectro-bg {
+    color: $primary;
+    opacity: 0.2;
+    font-size: 18px;
+    padding-bottom: 5px;
 }
