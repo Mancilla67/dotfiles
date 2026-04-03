@@ -1,13 +1,17 @@
 
-(deflisten cancion :initial "Sin música" "playerctl -F metadata --format '{{title}}'")
+(deflisten cancion :initial "Sin música" "bash ~/dotfiles/.config/eww/scroll_musica.sh")
 (deflisten estado :initial "Stopped" "playerctl -F status")
 (deflisten cava_audio :initial "" "bash ~/dotfiles/.config/eww/cava.sh")
+(defpoll volumen :interval "1s" "pamixer --get-volume")
+(defpoll brillo :interval "1s" "brightnessctl -m | awk -F, '{print substr($4, 0, length($4)-1)}'")
+
 
 (defwidget mi_menu []
     (box :orientation "vertical" :spacing 15 :class "caja-principal"
+        (box :orientation "horizontal" :spacing 15
         (overlay
             (box :orientation "vertical" :spacing 5 :class "caja-musica"
-                (label :text "${cancion}" :limit-width 25 :class "texto-cancion")
+                (label :text "${cancion}" :class "texto-cancion")
                 (box :orientation "horizontal" :spacing 15 :halign "center"
                     (button :onclick "playerctl previous" :class "btn-musica" "󰒮")
                     (button :onclick "playerctl play-pause" :class "btn-musica" {estado == "Playing" ? "󰏤" : "󰐊"})
@@ -16,26 +20,37 @@
             )
             (label :text "${cava_audio}" :class "espectro-bg" :valign "end" :halign "center")
         )
-        (box :orientation "horizontal" :spacing 10 :halign "center"
-            (button :class "btn-power" :onclick "printf 'No\\nSí' | wofi --dmenu -p 'Seguro?' --width 250 --height 150 | grep -q 'Sí' && systemctl poweroff" "")
+        (box :orientation "horizontal" :spacing 15 :class "caja-controles"
+            (overlay
+                (scale :orientation "vertical" :flipped true :min 0 :max 101 :value volumen :onchange "pamixer --set-volume {}" :class "slider")
+                (label :text "" :valign "end" :class "icono-adentro")
+            )
+            (overlay
+                (scale :orientation "vertical" :flipped true :min 0 :max 101 :value brillo :onchange "brightnessctl set {}%" :class "slider")
+                (label :text "" :valign "end" :halign "center" :class "icono-adentro" "icono-brillo")
+            )
+        )
+        )
+        (box :orientation "horizontal" :spacing 10  :halign "center" :valign "center"
+            (button :class "btn-power" :onclick "systemctl poweroff" "")
             (button :class "btn-reboot" :onclick "systemctl reboot" "")
-            (button :class "btn-exit" :onclick "hyprctl dispatch exit" "")
+            (button :class "btn-exit" :onclick "bash ~/dotfiles/.config/eww/power.sh exit" "")
         )
     )
 )
 
 
 (defwindow ventana_menu
-    :monitor 0
-    :geometry (geometry
-        :x "0%"
-        :y "20px"
-        :width "300px"
-        :height "200px"
-        :anchor "top left"
-    )
-    :stacking "fg"
-    :exclusive false
-    (mi_menu)
+:monitor 0
+:geometry (geometry
+    :x "16px"
+    :y "16px"
+    :width "300px"
+    :height "0px"
+    :anchor "top left"
+)
+:stacking "fg"
+:exclusive false
+(mi_menu)
 
 )

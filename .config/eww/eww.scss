@@ -1,6 +1,6 @@
 @import "colors.scss";
 
-*{
+* {
     all: unset;
     font-family: "JetBrains Mono", "Fira Code", sans-serif;
 }
@@ -17,22 +17,26 @@ window {
     padding: 20px;
 }
 
-.btn-power, .btn-reboot, .btn-exit {
+.btn-power,
+.btn-reboot,
+.btn-exit {
     background-color: $surface;
     color: $primary;
     border: 2px solid $primary;
     border-radius: 10px;
-    padding: 10px 20px;
-    font-size: 24px;
+    padding: 10px 10px;
+    font-size: 20px;
     transition: all 0.2s ease;
 }
 
-.btn-power:hover, .btn-reboot:hover, .btn-exit:hover {
+.btn-power:hover,
+.btn-reboot:hover,
+.btn-exit:hover {
     background-color: $primary;
     color: $surface;
 }
 
-.caja-musica{
+.caja-musica {
     border: 2px solid $primary;
     background-color: transparent;
     border-radius: 12px;
@@ -62,6 +66,33 @@ window {
 .espectro-bg {
     color: $primary;
     opacity: 0.2;
-    font-size: 18px;
+    font-size: 17px;
     padding-bottom: 5px;
+}
+
+.caja-controles {
+    background-color: transparent;
+    padding: 5px;
+}
+
+.icono-adentro {
+    font-size: 18px;
+    color: $background;
+    padding-bottom: 10px;
+}
+
+.icono-brillo {
+    padding-right: 10px;
+}
+
+scale trough {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    min-height: 120px;
+    min-width: 40px;
+}
+
+scale highlight {
+    background-color: $primary;
+    border-radius: 10px;
 }
